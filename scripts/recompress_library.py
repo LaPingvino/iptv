@@ -21,6 +21,8 @@ import time
 from pathlib import Path
 
 ROOT = Path("/var/lib/iptv-live-bridge")
+# The importers write each segment here and hard-link it into ROOT; the twin must follow the swap.
+PKG = Path.home() / "iptv" / "pkg" / "iptv-live-bridge"
 LIBRARIES = {"bahaitv": 22, "esperantotv": 23}  # the CRF each was made with
 STATE = Path.home() / ".cache" / "claude-work" / "iptv-recompress"
 MIN_SAVING = 0.05  # keep the original unless the new one is at least 5% smaller
@@ -73,7 +75,9 @@ def main():
                 break
             n += 1
             tmp = f.with_name(f.name + ".recompress-tmp")
-            before = f.stat().st_size
+            st = f.stat()
+            before = st.st_size
+            twin = PKG / f.relative_to(ROOT)
             ok = encode(f, tmp, crf)
             d0, d1 = duration(f), (duration(tmp) if ok else None)
             if ok and d0 is not None and d1 is not None and abs(d0 - d1) <= 0.15 and decodes(tmp):
@@ -81,6 +85,17 @@ def main():
                 if after <= before * (1 - MIN_SAVING):
                     os.chmod(tmp, f.stat().st_mode & 0o777)
                     os.replace(tmp, f)  # atomic: a player reading the old file keeps it
+                    # Keep the build copy linked (2026-11-09): replacing f broke the hard link, and the
+                    # old encode stayed on disk under pkg/ — nothing was freed and the disk filled up.
+                    try:
+                        ts = twin.stat()
+                        if (ts.st_dev, ts.st_ino) == (st.st_dev, st.st_ino):
+                            link_tmp = twin.with_name(twin.name + ".relink-tmp")
+                            link_tmp.unlink(missing_ok=True)
+                            os.link(f, link_tmp)
+                            os.replace(link_tmp, twin)
+                    except FileNotFoundError:
+                        pass
                     stats["segments"] += 1
                     stats["before"] += before
                     stats["after"] += after
