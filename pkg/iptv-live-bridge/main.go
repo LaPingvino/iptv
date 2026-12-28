@@ -220,7 +220,7 @@ func main() {
 			json.NewEncoder(w).Encode(map[string]any{
 				"status":    "ok",
 				"service":   "iptv-live-bridge",
-				"version":   "4.4.29",
+				"version":   "4.4.30",
 				"runtime":   "go",
 				"timestamp": time.Now().Format(time.RFC3339),
 			})
@@ -325,6 +325,14 @@ func main() {
 			w.Header().Set("Cache-Control", "no-cache, must-revalidate")
 			w.Write(data)
 			return
+		}
+
+		// 4b1. NPO visual radio (/iptv/nl/radio2.m3u8): a fresh signed HLS URL
+		if st, ok := strings.CutPrefix(path, "nl/"); ok {
+			if st = strings.TrimSuffix(st, ".m3u8"); npoVisualPages[st] != "" {
+				serveNPOVisual(w, r, st)
+				return
+			}
 		}
 
 		// 4b2. Kick channels (/iptv/kick/<channel>), e.g. TV Sucesso

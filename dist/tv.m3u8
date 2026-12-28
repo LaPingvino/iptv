@@ -631,6 +631,9 @@ https://rtvelivestream.rtve.es/rtvesec/rne/rne3_main.m3u8
 #EXTINF:-1 tvg-id="PersianaNostalgia.fr" tvg-name="Persiana Nostalgia" tvg-logo="https://i.imgur.com/SWO9CKA.png" group-title="Música & Video" tvg-chno="239",Persiana Nostalgia
 https://noshls.persiana.live/hls/stream.m3u8
 
+#EXTINF:-1 tvg-id="NPORadio2.nl" tvg-name="NPO Radio 2 Visual" tvg-logo="https://raw.githubusercontent.com/Free-TV/IPTV/master/logos/nporadio2.png" group-title="Música & Video" tvg-chno="240",NPO Radio 2 Kijk Live (Visual Radio)
+https://kiefte.eu/iptv/nl/radio2.m3u8
+
 #EXTINF:-1 tvg-id="ARTV.pt" tvg-name="ARTV" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/AR-TV.png" group-title="Cívico & Parlamento" tvg-chno="270",ARTV (Canal Parlamento PT)
 #EXTVLCOPT:http-user-agent="Mozilla/5.0"
 https://playout175.livextend.cloud/livenlin4/_definst_/2liveartvpub2/playlist.m3u8

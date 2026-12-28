@@ -28,6 +28,13 @@
   tvg_name: Qmusic NL Visual
   logo: https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Qmusic_logo_2019.svg/512px-Qmusic_logo_2019.svg.png
   url: https://stream.qmusic.nl/qmusic/videohls.m3u8
+- name: NPO Radio 2 Kijk Live (Visual Radio)
+  group: Música & Video
+  tvg_id: NPORadio2.nl
+  tvg_name: NPO Radio 2 Visual
+  chno: 240
+  logo: https://raw.githubusercontent.com/Free-TV/IPTV/master/logos/nporadio2.png
+  url: https://kiefte.eu/iptv/nl/radio2.m3u8
 - name: Radio 350 (Visual Radio)
   group: Música & Video
   tvg_id: Radio350.nl
